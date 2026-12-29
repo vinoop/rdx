@@ -45,8 +45,9 @@ class MainActivity : Activity() {
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                    progress.progress = newProgress
-                    progress.visibility = if (newProgress < 100) View.VISIBLE else View.GONE
+                    this@MainActivity.progress.progress = newProgress
+                    this@MainActivity.progress.visibility =
+                        if (newProgress < 100) View.VISIBLE else View.GONE
                 }
 
                 override fun onShowFileChooser(
